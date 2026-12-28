@@ -1,8 +1,18 @@
+
 class Node:
     def __init__(self, data):
         self.data = data
         self.lchild = None
         self.rchild = None
+
+
+def count(root):
+    if root == None:
+        return 0
+    if root.lchild is None and root.rchild is None :
+        return 1
+
+    return  count(root.lchild) + count(root.rchild)
 
 
 def inorder(root):
@@ -11,42 +21,39 @@ def inorder(root):
         print(root.data, end=" ")
         inorder(root.rchild)
 
+
 def preorder(root):
-    if root :
-        print(root.data,end=" ")
+    if root:
+        print(root.data, end=" ")
         preorder(root.lchild)
         preorder(root.rchild)
+
 
 def postorder(root):
     if root:
-        preorder(root.lchild)
-        preorder(root.rchild)
-        print(root.data , end=" ")
+        postorder(root.lchild)
+        postorder(root.rchild)
+        print(root.data, end=" ")
 
-n1 = Node("a")
 
-n1.lchild = Node("b")
-n1.rchild = Node("c")
+n1 = Node(1)
 
-n1.lchild.lchild = Node("d")
-n1.lchild.rchild = Node("e")
+n1.lchild = Node(2)
+n1.rchild = Node(3)
 
-n1.rchild.lchild = Node("f")
-n1.rchild.rchild = Node("g")
+n1.lchild.lchild = Node(7)
+n1.lchild.rchild = Node(5)
 
-n1.lchild.lchild.lchild = Node("h")
+n1.rchild.lchild = Node(6)
+n1.rchild.rchild = Node(7)
 
-n1.lchild.rchild.rchild = Node("i")
-
-n1.rchild.rchild.rchild = Node("j")
-
-n1.rchild.rchild.rchild.lchild = Node("k")
-
-print("Inorder ")
+print("Inorder:")
 inorder(n1)
 
-print("\n preorder \n")
+print("\nPreorder:")
 preorder(n1)
 
-print("\n postoder \n ")
+print("\nPostorder:")
 postorder(n1)
+
+print("\nTotal nodes:", count(n1))
